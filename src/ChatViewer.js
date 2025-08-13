@@ -59,7 +59,7 @@ const ChatViewer = () => {
   const loadConversations = async () => {
     try {
       const { data, error } = await supabase
-        .from('zest_chat')
+        .from('growthai_chat')
         .select('session_id, created_at, display_name')
         .order('created_at', { ascending: false });
 
@@ -90,7 +90,7 @@ const ChatViewer = () => {
   const loadMessages = async (sessionId) => {
     try {
       const { data, error } = await supabase
-        .from('zest_chat')
+        .from('growthai_chat')
         .select('*')
         .eq('session_id', sessionId)
         .order('created_at', { ascending: true });
@@ -153,7 +153,7 @@ const ChatViewer = () => {
     try {
       // Mettre à jour tous les messages de cette session avec le nouveau nom
       const { error } = await supabase
-        .from('zest_chat')
+        .from('growthai_chat')
         .update({ display_name: newName })
         .eq('session_id', sessionId);
 
